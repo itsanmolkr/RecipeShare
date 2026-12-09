@@ -10,3 +10,5 @@ const RECIPES = [
  {id:7,title:"Samosa",category:"Snacks",emoji:"🥟",time:50,difficulty:"Hard",author:"Rohan",desc:"Crispy pastry triangles filled with peas and potato.",ingredients:["2 cups maida","Boiled potatoes","Green peas","Cumin","Oil for frying"],steps:["Make a firm dough and rest it.","Prepare the potato-pea filling.","Shape, fill and deep fry until golden."]},
  {id:8,title:"Gulab Jamun",category:"Dessert",emoji:"🍡",time:45,difficulty:"Medium",author:"Neha",desc:"Soft milk dumplings soaked in sugar syrup.",ingredients:["1 cup milk powder","Maida","Ghee","Sugar","Cardamom"],steps:["Make a soft dough and shape small balls.","Fry on low heat until brown.","Soak in warm sugar syrup for 1 hour."]}
 ];
+
+if (typeof module !== "undefined") module.exports = { CATEGORIES, RECIPES };
