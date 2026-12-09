@@ -1,4 +1,4 @@
-=x# RecipeShare: ER Diagram and Proposed Database Design
+# RecipeShare: ER Diagram and Proposed Database Design
 
 **Status: planning only. No database is built in this prototype.** Target: MySQL, accessed from Java 17 with JDBC.
 
