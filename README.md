@@ -1,132 +1,94 @@
-# RecipeShare — Online Recipe Sharing Platform
+# RecipeShare: Online Recipe Sharing Platform
 
-RecipeShare is a college project developed to make discovering, organising, and sharing recipes easier. The platform provides a simple interface where users can explore recipes, search by name or ingredient, browse categories, save favourites, and add their own recipes.
+RecipeShare is a web-based recipe sharing site where users can browse, search, save and add recipes.
+It is a college project (B.Tech CSE, 2nd year). **This repository contains the working frontend prototype.**
+The Java backend (Servlets/JSP, JDBC, MySQL) is planned and documented as future work.
 
-This project is currently a **frontend prototype with a MySQL database design**. Java backend development and database connectivity are planned for a future stage.
-
-## Project Information
-
-- **Project:** RecipeShare — Online Recipe Sharing Platform
-- **Team:** Team 404
-- **Section:** 6
-- **Institution:** Galgotias University
-- **Team Members:** Anmol Kumar, Akhil Kumar, Arjun Singh, Bandana Kumari
+![Home page](docs/screenshots/home.png)
 
 ## Features
+- Home page with categories and popular recipes
+- Browse page with live search (recipe name or ingredient) and category filter
+- Recipe details with ingredients and steps
+- Login/Register screens (demo only)
+- Add Recipe form, My Recipes, and Favorites (heart button)
+- User profile and a simple Admin dashboard (stats and delete)
+- Responsive layout for phones and desktops
 
-- **Home Page:** Browse categories and discover popular recipes.
-- **Browse Recipes:** Search by recipe name or ingredient and filter by category.
-- **Recipe Details:** View recipe ingredients and preparation steps.
-- **Login and Registration:** Demonstration screens for the planned user account system.
-- **Add Recipe:** Add a recipe through the prototype interface.
-- **My Recipes:** View recipes added in the current browser.
-- **Favorites:** Save and view favourite recipes using the heart button.
-- **User Profile:** View the profile interface.
-- **Admin Dashboard:** Demonstration dashboard for recipe management.
-- **Responsive Design:** Layout adapts to desktop and mobile screens.
+| Browse | Recipe details | Admin dashboard |
+|---|---|---|
+| ![Browse](docs/screenshots/browse.png) | ![Recipe](docs/screenshots/recipe.png) | ![Admin](docs/screenshots/admin.png) |
 
-## Technology Stack
+## Requirements
+- Any modern browser (Chrome, Edge, Firefox)
+- Optional, only to run the tests: [Node.js](https://nodejs.org) 18 or newer
 
-### Currently Implemented
+Nothing else is needed. No Java, Maven, MySQL or Tomcat is required for this prototype.
 
-- **HTML5** — Page structure
-- **CSS3** — Styling and responsive layout
-- **JavaScript** — Page interactions and recipe rendering
-- **Browser localStorage** — Stores selected demo data locally
+## How to run
+1. Download or clone the repository.
+2. Open `index.html` in your browser (double-click it).
+3. Try the flow: Browse -> open a recipe -> tap the heart -> Register -> Add Recipe -> My Recipes -> Admin.
 
-### Planned for Future Development
+## How to run the tests
+```
+node tests/test-utils.js
+```
+Expected result: `8 tests passed`. Manual test cases for every page are in [docs/testing.md](docs/testing.md).
 
-- Java 17
-- Jakarta Servlets and JSP
-- JDBC
-- MySQL 8.0
-- Apache Tomcat 10.1
-- Maven
-
-## Getting Started
-
-No additional software or build tools are required to run the current prototype.
-
-1. Download or clone this repository.
-2. Open the project folder.
-3. Double-click `index.html` to launch the website in a modern browser.
-4. Use the navigation menu to explore the available pages and features.
-
-Some demo features save data in the current browser. This data is not shared between users or devices.
-
-## Project Structure
-
-```text
+## Project structure
+```
 RecipeShare/
-├── index.html
-├── browse.html
-├── recipe.html
-├── login.html
-├── add-recipe.html
-├── my-recipes.html
-├── favorites.html
-├── profile.html
-├── admin.html
-├── css/
-│   └── style.css
+├── index.html, browse.html, recipe.html        pages (Home, Browse, Recipe Details)
+├── login.html, add-recipe.html, my-recipes.html
+├── favorites.html, profile.html, admin.html
+├── css/style.css                               all styling
 ├── js/
-│   ├── data.js
-│   └── app.js
-├── docs/
-│   ├── ER-diagram-and-database-design.md
-│   └── presentation-outline.md
-└── README.md
+│   ├── data.js        sample recipes and categories
+│   ├── utils.js       helper functions (tested) and data access
+│   ├── ui.js          navbar, footer, recipe cards, heart button
+│   ├── pages.js       one function per page
+│   └── main.js        entry point, starts the page
+├── tests/test-utils.js                         unit tests (Node, no framework)
+└── docs/
+    ├── ER-diagram-and-database-design.md       ER diagram and proposed SQL
+    ├── testing.md                              manual test cases
+    ├── presentation-outline.md                 review presentation notes
+    └── screenshots/                            UI screenshots
 ```
 
-## How It Works
+## How the code works
+- Every page has `<body data-page="...">`. `main.js` reads it and runs the matching function from `pages.js`.
+- `ui.js` draws the shared navbar, footer and recipe cards. `utils.js` holds small reusable helpers.
+- Favorites, the "logged-in" name and added recipes are stored with `localStorage` (browser only).
+- User-entered text is escaped with `esc()` before being shown on the page.
 
-The website uses separate HTML pages for its main sections. Shared styling is maintained in `css/style.css`, while `js/data.js` contains the sample recipe data and `js/app.js` handles page interactions and rendering.
+## Limitations (this is a prototype)
+- **No real authentication.** Login only saves a name in the browser. No password is checked or stored.
+- **No database.** Data lives in `localStorage` and is lost when browser data is cleared.
+- **No server-side security.** The Admin page is open to anyone and is only a layout demo.
 
-The JavaScript uses each page's `data-page` attribute to determine which functionality to initialise. Browser `localStorage` is used for selected demonstration features, including favourites, the displayed user name, and recipes added through the interface.
+## Planned architecture (future work)
+Java 17, Jakarta Servlets/JSP, JDBC, MySQL, Maven, Tomcat 10.1.
+`Browser -> Servlet (controller) -> DAO (JDBC) -> MySQL`, with JSPs as views.
+Each HTML page becomes a JSP; each function in `pages.js` becomes a Servlet. The database design is in
+[docs/ER-diagram-and-database-design.md](docs/ER-diagram-and-database-design.md).
 
-## Database Design
-
-The proposed MySQL database contains six tables:
-
-- `users` — User account information and roles
-- `categories` — Recipe categories
-- `recipes` — Recipe details and ownership
-- `ingredients` — Ingredients associated with recipes
-- `steps` — Recipe preparation instructions
-- `favorites` — User-to-recipe favourites
-
-The schema and ER diagram are available in [`docs/ER-diagram-and-database-design.md`](docs/ER-diagram-and-database-design.md).
-
-The database schema has been created and checked locally in MySQL Workbench. **The current website is not connected to MySQL**, and the database is not included as a live hosted service in this repository.
-
-## Current Limitations
-
-This version is intended for demonstrating the user interface and initial database planning.
-
-- Login and registration are demonstrations, not real authentication.
-- Demo favourites and added recipes are stored in the browser, not in MySQL.
-- The Admin Dashboard is a demonstration interface and does not enforce server-side permissions.
-- Database connectivity through JDBC has not yet been implemented.
-- The prototype has not been deployed as a live, full-stack web application.
-
-## Future Development
-
-The planned next steps are:
-
-1. Set up a Maven-based Java web application using Servlets and JSP.
-2. Connect the application to MySQL using JDBC and DAO classes.
-3. Implement registration, login, password hashing, and session management.
-4. Replace browser-only storage with database-backed operations.
-5. Enforce user roles and recipe ownership on the server.
-6. Add server-side validation, testing, and deployment documentation.
-
-## Repository
-
-GitHub: https://github.com/itsanmolkr/RecipeShare
-
----
-
-**RecipeShare — A student project focused on recipe discovery, sharing, and database-backed web application design.**
+## Future development
+1. Maven project with Servlets/JSP; convert each HTML page to a JSP
+2. MySQL schema and DAO classes using JDBC `PreparedStatement`
+3. Registration and login with hashed passwords (e.g. BCrypt) and `HttpSession`
+4. Replace `data.js` and `localStorage` with database queries
 5. Role-based admin access with server-side checks, and recipe approval
-6. Server-side validation, image upload, ratings/comments
+6. Server-side validation, image upload, ratings and comments
 7. Deployment on Tomcat 10.1
+
+## Team
+| Name | Roll no. | Contribution |
+|---|---|---|
+| [add name] | (add roll no.) | (e.g. UI pages and CSS) |
+| [add name] | (add roll no.) | (e.g. JavaScript logic and tests) |
+| [add name] | (add roll no.) | (e.g. database design and documentation) |
+
+## License
+MIT License. See [LICENSE](LICENSE).
